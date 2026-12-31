@@ -1,0 +1,845 @@
+{
+ "anchor": "CLEP Financial Accounting",
+ "concepts": "S1-S10",
+ "source": "projects/mba-game/STUDY-SLICE-2026-10.md sections 4-6",
+ "items": [
+  {
+   "id": "A-01",
+   "form": "A",
+   "concept": "S1",
+   "stem": "A bike shop has Cash 1,400, Inventory 3,200 and Equipment 4,600. It owes suppliers 2,100 and a bank 8,300. What is owner's equity?",
+   "options": {
+    "A": "1,200",
+    "B": "9,200",
+    "C": "−1,200",
+    "D": "10,400",
+    "E": "19,600"
+   },
+   "key": "C",
+   "distractors": {
+    "A": "Drops the minus sign: equity is shown as positive although liabilities exceed assets",
+    "B": "Reports total assets as equity",
+    "D": "Reports total liabilities as equity",
+    "E": "Adds liabilities to assets"
+   },
+   "solution": "Assets = 9,200. Liabilities = 10,400. Owner's equity = assets − liabilities = 9,200 − 10,400 = −1,200. Equity can be negative.",
+   "calc": {
+    "expr": "1400+3200+4600-(2100+8300)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "A-02",
+   "form": "A",
+   "concept": "S2",
+   "stem": "A gift shop buys 60 mugs at $9 each and sells 38 of them at $15 each. Cost of goods sold for the period is:",
+   "options": {
+    "A": "540",
+    "B": "570",
+    "C": "198",
+    "D": "228",
+    "E": "342"
+   },
+   "key": "E",
+   "distractors": {
+    "A": "Counts every unit bought as sold; unsold units stay in inventory",
+    "B": "Reports revenue as cost of goods sold",
+    "C": "Counts the cost of the unsold units",
+    "D": "Reports gross profit as cost of goods sold"
+   },
+   "solution": "Only units sold become cost of goods sold: 38 × $9 = 342. The other 22 units ($198) stay in inventory.",
+   "calc": {
+    "expr": "38*9",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "A-03",
+   "form": "A",
+   "concept": "S3",
+   "stem": "A tea shop buys a gift tin for 40 and sells it for 50. Its gross margin on the tin is:",
+   "options": {
+    "A": "25%",
+    "B": "20%",
+    "C": "80%",
+    "D": "125%",
+    "E": "75%"
+   },
+   "key": "B",
+   "distractors": {
+    "A": "Divides profit by cost: that is markup, not margin",
+    "C": "Reports cost as a share of price",
+    "D": "Divides price by cost",
+    "E": "Subtracts markup from 100%"
+   },
+   "solution": "Gross profit = 50 − 40 = 10. Gross margin = profit ÷ price = 10 ÷ 50 = 20%. The markup on cost is 10 ÷ 40 = 25%.",
+   "calc": {
+    "expr": "(50-40)/50",
+    "unit": "pct"
+   }
+  },
+  {
+   "id": "A-04",
+   "form": "A",
+   "concept": "S4",
+   "stem": "A tutor finishes a six-week course on 28 September. The client pays the 900 on 15 October. Under accrual accounting, the September records show:",
+   "options": {
+    "A": "Revenue of 900 and accounts receivable of 900",
+    "B": "Revenue of 900 in the month the cash arrives",
+    "C": "Cash of 900 and revenue of 900",
+    "D": "A liability of 900 for unearned revenue",
+    "E": "Nothing, because no cash has moved"
+   },
+   "key": "A",
+   "distractors": {
+    "B": "Cash basis: waits for payment to record revenue",
+    "C": "Records cash that has not been received",
+    "D": "Confuses a completed job with a payment received in advance",
+    "E": "Ignores delivery as the trigger for revenue"
+   },
+   "solution": "Accrual accounting records revenue when the work is delivered, not when cash arrives. The job is done in September, so September shows revenue of 900. The client has not paid, so the other side of the entry is accounts receivable of 900, not cash."
+  },
+  {
+   "id": "A-05",
+   "form": "A",
+   "concept": "S5",
+   "stem": "A shop has Cash 2,000 and Accounts receivable 5,000 owed by customers next month. A supplier bill of 4,000 is due today. The cash the business can use today is:",
+   "options": {
+    "A": "7,000",
+    "B": "5,000",
+    "C": "3,000",
+    "D": "2,000",
+    "E": "4,000"
+   },
+   "key": "D",
+   "distractors": {
+    "A": "Adds receivables to cash",
+    "B": "Counts receivables as cash",
+    "C": "Subtracts cash from receivables",
+    "E": "Reports the bill as the cash available"
+   },
+   "solution": "A receivable is a claim with a due date, not cash. Only the 2,000 in the bank can pay today's bill. The 5,000 becomes cash when customers pay.",
+   "calc": {
+    "expr": "2000",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "A-06",
+   "form": "A",
+   "concept": "S6",
+   "stem": "On 1 October a gym receives 1,200 for a 12-month membership that starts that day. On 31 December, unearned revenue is:",
+   "options": {
+    "A": "300",
+    "B": "900",
+    "C": "1,200",
+    "D": "0",
+    "E": "100"
+   },
+   "key": "B",
+   "distractors": {
+    "A": "Reports the revenue already earned as the liability",
+    "C": "Treats the whole receipt as unearned",
+    "D": "Treats the whole receipt as earned on receipt (cash basis)",
+    "E": "Counts one month's worth only"
+   },
+   "solution": "1,200 covers 12 months. 3 months have passed: earned = 1,200 × 3/12 = 300. Unearned revenue (a liability) = 1,200 − 300 = 900.",
+   "calc": {
+    "expr": "1200-1200*3/12",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "A-07",
+   "form": "A",
+   "concept": "S7",
+   "stem": "A shop borrows 6,000 on a nine-month note at 8% simple annual interest. The interest owed at maturity is:",
+   "options": {
+    "A": "480",
+    "B": "6,360",
+    "C": "40",
+    "D": "6,480",
+    "E": "360"
+   },
+   "key": "E",
+   "distractors": {
+    "A": "Charges a full year of interest on a shorter note",
+    "B": "Reports principal plus interest as the interest",
+    "C": "Charges one month only",
+    "D": "Adds principal and a full year of interest"
+   },
+   "solution": "Simple interest = principal × annual rate × time in years = 6,000 × 8% × 9/12 = 360. The borrower repays 6,360 at maturity.",
+   "calc": {
+    "expr": "6000*0.08*9/12",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "A-08",
+   "form": "A",
+   "concept": "S8",
+   "stem": "A shop has Cash 3,000, Accounts receivable 5,000 and Inventory 7,000. Its current liabilities are 10,000. Its current ratio is:",
+   "options": {
+    "A": "1.5",
+    "B": "0.67",
+    "C": "0.8",
+    "D": "0.3",
+    "E": "5,000"
+   },
+   "key": "A",
+   "distractors": {
+    "B": "Inverts the ratio: current liabilities over current assets",
+    "C": "Leaves out inventory (the quick ratio)",
+    "D": "Counts cash only (the cash ratio)",
+    "E": "Reports working capital in dollars instead of a ratio"
+   },
+   "solution": "Current assets = 3,000 + 5,000 + 7,000 = 15,000. Current ratio = current assets ÷ current liabilities = 15,000 ÷ 10,000 = 1.5.",
+   "calc": {
+    "expr": "(3000+5000+7000)/10000",
+    "unit": "ratio"
+   }
+  },
+  {
+   "id": "A-09",
+   "form": "A",
+   "concept": "S9",
+   "stem": "A consulting firm's owner's equity is 15,000 at the start of the year. It earns net income of 5,000 and the owner withdraws 3,000. Owner's equity at year end is:",
+   "options": {
+    "A": "20,000",
+    "B": "23,000",
+    "C": "17,000",
+    "D": "12,000",
+    "E": "15,000"
+   },
+   "key": "C",
+   "distractors": {
+    "A": "Forgets the withdrawal",
+    "B": "Adds the withdrawal instead of subtracting it",
+    "D": "Leaves out net income",
+    "E": "Reports opening equity unchanged"
+   },
+   "solution": "Net income from the income statement flows into equity on the balance sheet; withdrawals reduce it. End equity = 15,000 + 5,000 − 3,000 = 17,000.",
+   "calc": {
+    "expr": "15000+5000-3000",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "A-10",
+   "form": "A",
+   "concept": "S10",
+   "stem": "Net income is 14,000. During the year accounts receivable rose by 3,500, inventory fell by 1,500 and accounts payable rose by 1,000. Cash from operations (indirect method) is:",
+   "options": {
+    "A": "15,000",
+    "B": "14,000",
+    "C": "12,000",
+    "D": "13,000",
+    "E": "11,000"
+   },
+   "key": "D",
+   "distractors": {
+    "A": "Reverses every sign: adds increases in receivables and inventory and subtracts increases in payables",
+    "B": "Starts and stops at net income",
+    "C": "Leaves out the change in accounts payable",
+    "E": "Subtracts the change in accounts payable instead of adding it"
+   },
+   "solution": "Start at net income 14,000. A rise in receivables or inventory uses cash (subtract); a fall frees cash (add). A rise in payables keeps cash (add); a fall uses cash (subtract). 14,000 − 3,500 + 1,500 + 1,000 = 13,000.",
+   "calc": {
+    "expr": "14000-(3500)-(-1500)+(1000)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-01",
+   "form": "B",
+   "concept": "S1",
+   "stem": "A café has Cash 700, Inventory 1,900 and Equipment 7,400. It owes suppliers 2,300 and a bank 4,600. What is owner's equity?",
+   "options": {
+    "A": "−3,100",
+    "B": "3,100",
+    "C": "10,000",
+    "D": "6,900",
+    "E": "16,900"
+   },
+   "key": "B",
+   "distractors": {
+    "A": "Reverses the subtraction: liabilities minus assets",
+    "C": "Reports total assets as equity",
+    "D": "Reports total liabilities as equity",
+    "E": "Adds liabilities to assets"
+   },
+   "solution": "Assets = 10,000. Liabilities = 6,900. Owner's equity = assets − liabilities = 10,000 − 6,900 = 3,100.",
+   "calc": {
+    "expr": "700+1900+7400-(2300+4600)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-02",
+   "form": "B",
+   "concept": "S2",
+   "stem": "A café buys 80 bags of coffee beans at $7 each and sells 52 of them at $12 each. Cost of goods sold for the period is:",
+   "options": {
+    "A": "560",
+    "B": "624",
+    "C": "196",
+    "D": "364",
+    "E": "260"
+   },
+   "key": "D",
+   "distractors": {
+    "A": "Counts every unit bought as sold; unsold units stay in inventory",
+    "B": "Reports revenue as cost of goods sold",
+    "C": "Counts the cost of the unsold units",
+    "E": "Reports gross profit as cost of goods sold"
+   },
+   "solution": "Only units sold become cost of goods sold: 52 × $7 = 364. The other 28 units ($196) stay in inventory.",
+   "calc": {
+    "expr": "52*7",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-03",
+   "form": "B",
+   "concept": "S3",
+   "stem": "A bakery's sales are 15,000 and its cost of goods sold is 12,000. Its gross margin is:",
+   "options": {
+    "A": "20%",
+    "B": "25%",
+    "C": "80%",
+    "D": "125%",
+    "E": "75%"
+   },
+   "key": "A",
+   "distractors": {
+    "B": "Divides profit by cost: that is markup, not margin",
+    "C": "Reports cost as a share of price",
+    "D": "Divides price by cost",
+    "E": "Subtracts markup from 100%"
+   },
+   "solution": "Gross profit = 15,000 − 12,000 = 3,000. Gross margin = profit ÷ price = 3,000 ÷ 15,000 = 20%. The markup on cost is 3,000 ÷ 12,000 = 25%.",
+   "calc": {
+    "expr": "(15000-12000)/15000",
+    "unit": "pct"
+   }
+  },
+  {
+   "id": "B-04",
+   "form": "B",
+   "concept": "S3",
+   "stem": "A hardware store pays 30 for a tool and adds a 40% markup on cost. The selling price is:",
+   "options": {
+    "A": "50",
+    "B": "12",
+    "C": "42",
+    "D": "70",
+    "E": "30"
+   },
+   "key": "C",
+   "distractors": {
+    "A": "Treats the markup as a margin on price",
+    "B": "Reports the markup in dollars as the price",
+    "D": "Adds the percent as if it were dollars",
+    "E": "Reports cost as the price"
+   },
+   "solution": "Markup in dollars = 30 × 40% = 12. Price = cost + markup = 30 + 12 = 42.",
+   "calc": {
+    "expr": "30*(1+0.4)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-05",
+   "form": "B",
+   "concept": "S4",
+   "stem": "A repair shop fixes a client's equipment on 12 November. The client pays the 1,200 on 10 December. Under accrual accounting, the November records show:",
+   "options": {
+    "A": "Revenue of 1,200 in the month the cash arrives",
+    "B": "Cash of 1,200 and revenue of 1,200",
+    "C": "A liability of 1,200 for unearned revenue",
+    "D": "Nothing, because no cash has moved",
+    "E": "Revenue of 1,200 and accounts receivable of 1,200"
+   },
+   "key": "E",
+   "distractors": {
+    "A": "Cash basis: waits for payment to record revenue",
+    "B": "Records cash that has not been received",
+    "C": "Confuses a completed job with a payment received in advance",
+    "D": "Ignores delivery as the trigger for revenue"
+   },
+   "solution": "Accrual accounting records revenue when the work is delivered, not when cash arrives. The job is done in November, so November shows revenue of 1,200. The client has not paid, so the other side of the entry is accounts receivable of 1,200, not cash."
+  },
+  {
+   "id": "B-06",
+   "form": "B",
+   "concept": "S5",
+   "stem": "A print studio has Cash 1,500 and Accounts receivable 6,500 owed by customers next month. A supplier bill of 3,000 is due today. The cash the business can use today is:",
+   "options": {
+    "A": "1,500",
+    "B": "8,000",
+    "C": "6,500",
+    "D": "5,000",
+    "E": "3,000"
+   },
+   "key": "A",
+   "distractors": {
+    "B": "Adds receivables to cash",
+    "C": "Counts receivables as cash",
+    "D": "Subtracts cash from receivables",
+    "E": "Reports the bill as the cash available"
+   },
+   "solution": "A receivable is a claim with a due date, not cash. Only the 1,500 in the bank can pay today's bill. The 6,500 becomes cash when customers pay.",
+   "calc": {
+    "expr": "1500",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-07",
+   "form": "B",
+   "concept": "S6",
+   "stem": "On 1 November a software school receives 2,400 for a six-month course that starts that day. On 31 December, unearned revenue is:",
+   "options": {
+    "A": "800",
+    "B": "2,400",
+    "C": "0",
+    "D": "1,600",
+    "E": "400"
+   },
+   "key": "D",
+   "distractors": {
+    "A": "Reports the revenue already earned as the liability",
+    "B": "Treats the whole receipt as unearned",
+    "C": "Treats the whole receipt as earned on receipt (cash basis)",
+    "E": "Counts one month's worth only"
+   },
+   "solution": "2,400 covers 6 months. 2 months have passed: earned = 2,400 × 2/6 = 800. Unearned revenue (a liability) = 2,400 − 800 = 1,600.",
+   "calc": {
+    "expr": "2400-2400*2/6",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-08",
+   "form": "B",
+   "concept": "S7",
+   "stem": "A café borrows 8,000 on a six-month note at 6% simple annual interest. The interest owed at maturity is:",
+   "options": {
+    "A": "480",
+    "B": "8,240",
+    "C": "240",
+    "D": "40",
+    "E": "8,480"
+   },
+   "key": "C",
+   "distractors": {
+    "A": "Charges a full year of interest on a shorter note",
+    "B": "Reports principal plus interest as the interest",
+    "D": "Charges one month only",
+    "E": "Adds principal and a full year of interest"
+   },
+   "solution": "Simple interest = principal × annual rate × time in years = 8,000 × 6% × 6/12 = 240. The borrower repays 8,240 at maturity.",
+   "calc": {
+    "expr": "8000*0.06*6/12",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-09",
+   "form": "B",
+   "concept": "S8",
+   "stem": "A tutoring center has Cash 2,000, Accounts receivable 6,000 and Inventory 8,000. Its current liabilities are 8,000. Its current ratio is:",
+   "options": {
+    "A": "0.5",
+    "B": "1.0",
+    "C": "0.25",
+    "D": "8,000",
+    "E": "2.0"
+   },
+   "key": "E",
+   "distractors": {
+    "A": "Inverts the ratio: current liabilities over current assets",
+    "B": "Leaves out inventory (the quick ratio)",
+    "C": "Counts cash only (the cash ratio)",
+    "D": "Reports working capital in dollars instead of a ratio"
+   },
+   "solution": "Current assets = 2,000 + 6,000 + 8,000 = 16,000. Current ratio = current assets ÷ current liabilities = 16,000 ÷ 8,000 = 2.0.",
+   "calc": {
+    "expr": "(2000+6000+8000)/8000",
+    "unit": "ratio"
+   }
+  },
+  {
+   "id": "B-10",
+   "form": "B",
+   "concept": "S9",
+   "stem": "A design studio's owner's equity is 20,000 at the start of the year. It earns net income of 6,000 and the owner withdraws 2,000. Owner's equity at year end is:",
+   "options": {
+    "A": "26,000",
+    "B": "24,000",
+    "C": "28,000",
+    "D": "18,000",
+    "E": "20,000"
+   },
+   "key": "B",
+   "distractors": {
+    "A": "Forgets the withdrawal",
+    "C": "Adds the withdrawal instead of subtracting it",
+    "D": "Leaves out net income",
+    "E": "Reports opening equity unchanged"
+   },
+   "solution": "Net income from the income statement flows into equity on the balance sheet; withdrawals reduce it. End equity = 20,000 + 6,000 − 2,000 = 24,000.",
+   "calc": {
+    "expr": "20000+6000-2000",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-11",
+   "form": "B",
+   "concept": "S10",
+   "stem": "Net income is 21,000. During the year accounts receivable rose by 6,000, inventory rose by 2,500 and accounts payable rose by 1,500. Cash from operations (indirect method) is:",
+   "options": {
+    "A": "14,000",
+    "B": "28,000",
+    "C": "21,000",
+    "D": "12,500",
+    "E": "11,000"
+   },
+   "key": "A",
+   "distractors": {
+    "B": "Reverses every sign: adds increases in receivables and inventory and subtracts increases in payables",
+    "C": "Starts and stops at net income",
+    "D": "Leaves out the change in accounts payable",
+    "E": "Subtracts the change in accounts payable instead of adding it"
+   },
+   "solution": "Start at net income 21,000. A rise in receivables or inventory uses cash (subtract); a fall frees cash (add). A rise in payables keeps cash (add); a fall uses cash (subtract). 21,000 − 6,000 − 2,500 + 1,500 = 14,000.",
+   "calc": {
+    "expr": "21000-(6000)-(2500)+(1500)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "B-12",
+   "form": "B",
+   "concept": "S10",
+   "stem": "Net income is 8,000. During the year accounts receivable fell by 1,500, inventory rose by 2,000 and accounts payable fell by 1,000. Cash from operations (indirect method) is:",
+   "options": {
+    "A": "9,500",
+    "B": "8,000",
+    "C": "7,500",
+    "D": "6,500",
+    "E": "8,500"
+   },
+   "key": "D",
+   "distractors": {
+    "A": "Reverses every sign: adds increases in receivables and inventory and subtracts increases in payables",
+    "B": "Starts and stops at net income",
+    "C": "Leaves out the change in accounts payable",
+    "E": "Subtracts the change in accounts payable instead of adding it"
+   },
+   "solution": "Start at net income 8,000. A rise in receivables or inventory uses cash (subtract); a fall frees cash (add). A rise in payables keeps cash (add); a fall uses cash (subtract). 8,000 + 1,500 − 2,000 − 1,000 = 6,500.",
+   "calc": {
+    "expr": "8000-(-1500)-(2000)+(-1000)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-01",
+   "form": "C",
+   "concept": "S1",
+   "stem": "A print shop has total liabilities of 13,500 and owner's equity of −1,500. Total assets are:",
+   "options": {
+    "A": "15,000",
+    "B": "13,500",
+    "C": "−1,500",
+    "D": "−12,000",
+    "E": "12,000"
+   },
+   "key": "E",
+   "distractors": {
+    "A": "Subtracts the negative equity, so adds 1,500 instead of removing it",
+    "B": "Reports liabilities as assets",
+    "C": "Reports equity as assets",
+    "D": "Sign error on the total"
+   },
+   "solution": "Assets = liabilities + owner's equity = 13,500 + (−1,500) = 12,000.",
+   "calc": {
+    "expr": "13500+(-1500)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-02",
+   "form": "C",
+   "concept": "S2",
+   "stem": "A florist buys 45 vases at $14 each and sells 30 of them at $22 each. Cost of goods sold for the period is:",
+   "options": {
+    "A": "630",
+    "B": "660",
+    "C": "420",
+    "D": "210",
+    "E": "240"
+   },
+   "key": "C",
+   "distractors": {
+    "A": "Counts every unit bought as sold; unsold units stay in inventory",
+    "B": "Reports revenue as cost of goods sold",
+    "D": "Counts the cost of the unsold units",
+    "E": "Reports gross profit as cost of goods sold"
+   },
+   "solution": "Only units sold become cost of goods sold: 30 × $14 = 420. The other 15 units ($210) stay in inventory.",
+   "calc": {
+    "expr": "30*14",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-03",
+   "form": "C",
+   "concept": "S3",
+   "stem": "A bookstore buys a planner for 72 and sells it for 90. Its gross margin on the planner is:",
+   "options": {
+    "A": "25%",
+    "B": "20%",
+    "C": "80%",
+    "D": "125%",
+    "E": "75%"
+   },
+   "key": "B",
+   "distractors": {
+    "A": "Divides profit by cost: that is markup, not margin",
+    "C": "Reports cost as a share of price",
+    "D": "Divides price by cost",
+    "E": "Subtracts markup from 100%"
+   },
+   "solution": "Gross profit = 90 − 72 = 18. Gross margin = profit ÷ price = 18 ÷ 90 = 20%. The markup on cost is 18 ÷ 72 = 25%.",
+   "calc": {
+    "expr": "(90-72)/90",
+    "unit": "pct"
+   }
+  },
+  {
+   "id": "C-04",
+   "form": "C",
+   "concept": "S3",
+   "stem": "A boutique pays 50 for a scarf and adds a 60% markup on cost. The selling price is:",
+   "options": {
+    "A": "125",
+    "B": "30",
+    "C": "110",
+    "D": "80",
+    "E": "50"
+   },
+   "key": "D",
+   "distractors": {
+    "A": "Treats the markup as a margin on price",
+    "B": "Reports the markup in dollars as the price",
+    "C": "Adds the percent as if it were dollars",
+    "E": "Reports cost as the price"
+   },
+   "solution": "Markup in dollars = 50 × 60% = 30. Price = cost + markup = 50 + 30 = 80.",
+   "calc": {
+    "expr": "50*(1+0.6)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-05",
+   "form": "C",
+   "concept": "S4",
+   "stem": "A cleaning company finishes an office job on 30 June. The client pays the 700 on 20 July. Under accrual accounting, the June records show:",
+   "options": {
+    "A": "Revenue of 700 and accounts receivable of 700",
+    "B": "Revenue of 700 in the month the cash arrives",
+    "C": "Cash of 700 and revenue of 700",
+    "D": "A liability of 700 for unearned revenue",
+    "E": "Nothing, because no cash has moved"
+   },
+   "key": "A",
+   "distractors": {
+    "B": "Cash basis: waits for payment to record revenue",
+    "C": "Records cash that has not been received",
+    "D": "Confuses a completed job with a payment received in advance",
+    "E": "Ignores delivery as the trigger for revenue"
+   },
+   "solution": "Accrual accounting records revenue when the work is delivered, not when cash arrives. The job is done in June, so June shows revenue of 700. The client has not paid, so the other side of the entry is accounts receivable of 700, not cash."
+  },
+  {
+   "id": "C-06",
+   "form": "C",
+   "concept": "S5",
+   "stem": "A catering firm has Cash 3,200 and Accounts receivable 4,800 owed by customers next month. A supplier bill of 5,000 is due today. The cash the business can use today is:",
+   "options": {
+    "A": "8,000",
+    "B": "4,800",
+    "C": "1,600",
+    "D": "5,000",
+    "E": "3,200"
+   },
+   "key": "E",
+   "distractors": {
+    "A": "Adds receivables to cash",
+    "B": "Counts receivables as cash",
+    "C": "Subtracts cash from receivables",
+    "D": "Reports the bill as the cash available"
+   },
+   "solution": "A receivable is a claim with a due date, not cash. Only the 3,200 in the bank can pay today's bill. The 4,800 becomes cash when customers pay.",
+   "calc": {
+    "expr": "3200",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-07",
+   "form": "C",
+   "concept": "S6",
+   "stem": "On 1 November a magazine receives 1,500 for a ten-month subscription that starts that day. On 31 December, unearned revenue is:",
+   "options": {
+    "A": "300",
+    "B": "1,500",
+    "C": "1,200",
+    "D": "0",
+    "E": "150"
+   },
+   "key": "C",
+   "distractors": {
+    "A": "Reports the revenue already earned as the liability",
+    "B": "Treats the whole receipt as unearned",
+    "D": "Treats the whole receipt as earned on receipt (cash basis)",
+    "E": "Counts one month's worth only"
+   },
+   "solution": "1,500 covers 10 months. 2 months have passed: earned = 1,500 × 2/10 = 300. Unearned revenue (a liability) = 1,500 − 300 = 1,200.",
+   "calc": {
+    "expr": "1500-1500*2/10",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-08",
+   "form": "C",
+   "concept": "S7",
+   "stem": "A florist borrows 9,000 on a four-month note at 10% simple annual interest. The interest owed at maturity is:",
+   "options": {
+    "A": "900",
+    "B": "300",
+    "C": "9,300",
+    "D": "75",
+    "E": "9,900"
+   },
+   "key": "B",
+   "distractors": {
+    "A": "Charges a full year of interest on a shorter note",
+    "C": "Reports principal plus interest as the interest",
+    "D": "Charges one month only",
+    "E": "Adds principal and a full year of interest"
+   },
+   "solution": "Simple interest = principal × annual rate × time in years = 9,000 × 10% × 4/12 = 300. The borrower repays 9,300 at maturity.",
+   "calc": {
+    "expr": "9000*0.1*4/12",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-09",
+   "form": "C",
+   "concept": "S8",
+   "stem": "A garden store has Cash 3,000, Accounts receivable 9,000 and Inventory 6,000. Its current liabilities are 20,000. Its current ratio is:",
+   "options": {
+    "A": "1.11",
+    "B": "0.6",
+    "C": "0.15",
+    "D": "0.9",
+    "E": "−2,000"
+   },
+   "key": "D",
+   "distractors": {
+    "A": "Inverts the ratio: current liabilities over current assets",
+    "B": "Leaves out inventory (the quick ratio)",
+    "C": "Counts cash only (the cash ratio)",
+    "E": "Reports working capital in dollars instead of a ratio"
+   },
+   "solution": "Current assets = 3,000 + 9,000 + 6,000 = 18,000. Current ratio = current assets ÷ current liabilities = 18,000 ÷ 20,000 = 0.9.",
+   "calc": {
+    "expr": "(3000+9000+6000)/20000",
+    "unit": "ratio"
+   }
+  },
+  {
+   "id": "C-10",
+   "form": "C",
+   "concept": "S9",
+   "stem": "A landscaping firm's owner's equity is 12,000 at the start of the year. It earns net income of 4,000 and the owner withdraws 5,000. Owner's equity at year end is:",
+   "options": {
+    "A": "11,000",
+    "B": "16,000",
+    "C": "21,000",
+    "D": "7,000",
+    "E": "12,000"
+   },
+   "key": "A",
+   "distractors": {
+    "B": "Forgets the withdrawal",
+    "C": "Adds the withdrawal instead of subtracting it",
+    "D": "Leaves out net income",
+    "E": "Reports opening equity unchanged"
+   },
+   "solution": "Net income from the income statement flows into equity on the balance sheet; withdrawals reduce it. End equity = 12,000 + 4,000 − 5,000 = 11,000.",
+   "calc": {
+    "expr": "12000+4000-5000",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-11",
+   "form": "C",
+   "concept": "S10",
+   "stem": "Net income is 16,000. During the year accounts receivable rose by 4,000, inventory fell by 2,000 and accounts payable rose by 3,000. Cash from operations (indirect method) is:",
+   "options": {
+    "A": "15,000",
+    "B": "16,000",
+    "C": "14,000",
+    "D": "11,000",
+    "E": "17,000"
+   },
+   "key": "E",
+   "distractors": {
+    "A": "Reverses every sign: adds increases in receivables and inventory and subtracts increases in payables",
+    "B": "Starts and stops at net income",
+    "C": "Leaves out the change in accounts payable",
+    "D": "Subtracts the change in accounts payable instead of adding it"
+   },
+   "solution": "Start at net income 16,000. A rise in receivables or inventory uses cash (subtract); a fall frees cash (add). A rise in payables keeps cash (add); a fall uses cash (subtract). 16,000 − 4,000 + 2,000 + 3,000 = 17,000.",
+   "calc": {
+    "expr": "16000-(4000)-(-2000)+(3000)",
+    "unit": "money"
+   }
+  },
+  {
+   "id": "C-12",
+   "form": "C",
+   "concept": "S10",
+   "stem": "Net income is 5,500. During the year accounts receivable fell by 1,000, inventory rose by 3,500 and accounts payable fell by 500. Cash from operations (indirect method) is:",
+   "options": {
+    "A": "8,500",
+    "B": "2,500",
+    "C": "5,500",
+    "D": "3,000",
+    "E": "3,500"
+   },
+   "key": "B",
+   "distractors": {
+    "A": "Reverses every sign: adds increases in receivables and inventory and subtracts increases in payables",
+    "C": "Starts and stops at net income",
+    "D": "Leaves out the change in accounts payable",
+    "E": "Subtracts the change in accounts payable instead of adding it"
+   },
+   "solution": "Start at net income 5,500. A rise in receivables or inventory uses cash (subtract); a fall frees cash (add). A rise in payables keeps cash (add); a fall uses cash (subtract). 5,500 + 1,000 − 3,500 − 500 = 2,500.",
+   "calc": {
+    "expr": "5500-(-1000)-(3500)+(-500)",
+    "unit": "money"
+   }
+  }
+ ]
+}

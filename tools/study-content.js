@@ -3,10 +3,10 @@
 //   knowledge/mba/study/clep-fa-slice/reading.md -> core/study/reading-clep.js (StudyReadingClep = { SECTIONS: [{ id, title, text }] })
 // Run: node tools/study-content.js          (writes both files)
 //      node tools/study-content.js --check  (exit 1 if a written file differs from a fresh conversion)
-// The sources live in the Agent System, outside this repo, so CI cannot run the check (tests/test-study-content.js skips it there).
+// The sources live in content/study/clep/ inside this repo, so CI runs the drift check (tests/test-study-sources.js).
 const fs = require("fs"), path = require("path");
 
-const SRC = path.join(__dirname, "..", "..", "..", "..", "knowledge", "mba", "study", "clep-fa-slice");
+const SRC = path.join(__dirname, "..", "content", "study", "clep"); // copied unchanged from the curriculum project; see docs/study/CONTENT.md
 const OUT = path.join(__dirname, "..", "core", "study");
 const FORMS = ["A", "B", "C"], LETTERS = ["A", "B", "C", "D", "E"];
 
@@ -54,8 +54,8 @@ function build() {
   const items = convertItems(JSON.parse(fs.readFileSync(path.join(SRC, "items.json"), "utf8")));
   const reading = convertReading(fs.readFileSync(path.join(SRC, "reading.md"), "utf8").replace(/\r\n/g, "\n"));
   return {
-    "items-clep.js": wrap("StudyItemsClep", "knowledge/mba/study/clep-fa-slice/items.json", items),
-    "reading-clep.js": wrap("StudyReadingClep", "knowledge/mba/study/clep-fa-slice/reading.md", reading),
+    "items-clep.js": wrap("StudyItemsClep", "content/study/clep/items.json", items),
+    "reading-clep.js": wrap("StudyReadingClep", "content/study/clep/reading.md", reading),
   };
 }
 

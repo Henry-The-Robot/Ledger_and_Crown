@@ -31,9 +31,9 @@ ok(threw, "a concept missing from a form fails the conversion");
 const rd = Conv.convertReading("---\ntitle: x\n---\n# T\n\n## S1 First\n\nOne **bold** `code`.\n\n**Source.** `knowledge/x.md`\n\n## S2 Second\n\nTwo.\n\nLine one.\n1. step\n");
 ok(rd.SECTIONS.length === 2 && rd.SECTIONS[0].text === "One bold code." && rd.SECTIONS[1].text === "Two.\n\nLine one.\n1. step", "reading sections drop the Source line and the marks, and keep paragraphs");
 
-// 3. No drift: the written files equal a fresh conversion of the sources (the sources sit outside the repo, so CI skips this)
-if (!fs.existsSync(path.join(Conv.SRC, "items.json"))) console.log("SKIP drift check: the curriculum sources are not beside the repo (CI has the repo only; the checks above still ran)");
-else {
+// 3. No drift: the written files equal a fresh conversion of the sources (the sources sit in content/study/clep/, so CI runs this)
+ok(fs.existsSync(path.join(Conv.SRC, "items.json")), "the study sources are in the repo (content/study/clep/items.json)");
+{
   const fresh = Conv.build();
   for (const name of Object.keys(fresh)) {
     const have = fs.readFileSync(path.join(Conv.OUT, name), "utf8");
