@@ -107,7 +107,7 @@
     }
 
     render();
-    return { shell, arm, render, get runner() { return route; } };
+    return { shell, arm, render, gameHost: opts.gameHost || null, routeData: opts.route || null, get runner() { return route; } };
   }
 
   const api = { mount, armOf };

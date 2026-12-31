@@ -6,7 +6,8 @@
 <script src="../core/study/assign.js"></script><script src="../core/study/log.js"></script><script src="../core/study/forms.js"></script><script src="../core/study/reading.js"></script>
 <script src="../core/study/route.js"></script><script src="../core/study/shell.js"></script><script src="../core/study/items-clep.js"></script><script src="../core/study/reading-clep.js"></script><script src="../core/study/page.js"></script>
 <script>
-const out = [], sleep = ms => new Promise(r => setTimeout(r, ms)), SEED = 20261022;
+const out = [], errs = [], sleep = ms => new Promise(r => setTimeout(r, ms)), SEED = 20261022;
+window.addEventListener("error", e => errs.push(e.message)); window.addEventListener("unhandledrejection", e => errs.push(String(e.reason)));
 const PC = { game: "p0001", reading: "0123456789abcdef01234567" }; // pinned rows of the entry page: game/BC and reading/CB at SEED
 let clock = 1000000; const now = () => clock;
 const $ = (sel, root) => (root || document).querySelector(sel);
@@ -136,7 +137,8 @@ const urlFor = arm => { const a = StudyAssign.assign(PC[arm], SEED); return `?st
       const g = await (await fetch("../game.html")).text(), i = await (await fetch("../index.html")).text();
       out.push(`game.html and index.html do not link study.html: ${!/study\.html/.test(g) && !/study\.html/.test(i)}`);
     }
-    out.push("JS errors: 0");
+    out.push(`JS errors: ${errs.length}${errs.length ? " " + errs[0] : ""}`); // a real listener (MBA-ST14), not a literal
+    if (errs.length) out.push("no JS errors: false");
   } catch (e) { out.push("THROWN " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = "RESULTS\n" + out.join("\n");
 })();
