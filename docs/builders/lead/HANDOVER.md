@@ -48,6 +48,13 @@ site gets it when #59 merges. Kyle: we pay for ElevenLabs and do not use it → 
 - 11-03: MBA-ST11 and MBA-VO2 merged. The live study.html still runs on fixture questions (break-even). The real CLEP
   items and reading exist and pass in knowledge/mba/study/clep-fa-slice/. Card MBA-ST12 wires them; it is first.
 
+- 12-30 (Manager asked, after the app archived this session for 7 idle days): MBA-ST12 (real CLEP items + reading) is done.
+  QC reopened ST11 twice and ST12 seven times; the findings are valid and became three ready cards:
+  MBA-ST13 (sources in repo, drift check runs in CI), MBA-ST14 (real game arm, browser test), MBA-ST15 (whole-session minutes).
+  Their tests are written first in tests/pending/ (the runners skip that folder, so CI stays green); each card's lock
+  points there, and the Builder copies the test unchanged to tests/ when it passes. Full-game cards stay paused.
+- Still owed by the Lead: play the live study page start to finish and time it (after MBA-ST14).
+
 ## Next 3 actions (10-27; see the update above)
 1. When the Builder pushes MBA-FX1, read the diff. Confirm CI is green. The Lead edited `tests/voice-opening.html`;
    CI has not run it yet. The reviewer's next pass must list no CRITICAL or MAJOR. Then merge #59.

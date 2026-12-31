@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Study page: the real game arm, start to result code</title></head>
+<body><pre id="out">running</pre>
+<!-- MBA-ST14 (Lead 12-30, from QC on MBA-ST11): study.html with the REAL game host and the real study-route.json, played start to result code
+     by a test driver (window.StudyAuto.run, built by the card) that answers like the study bot. Errors are counted by a real onerror listener.
+     Written before the build: it fails until StudyAuto exists. -->
+<script>
+const out = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  try {
+    const f = document.createElement("iframe"); f.style.cssText = "width:1194px;height:834px;border:0";
+    const errs = [];
+    f.src = (/\/pending\//.test(location.pathname) ? "../../" : "../") + "study.html?study=1&pc=TESTREAL01&arm=game&order=BC&seed=3&vo=0";
+    document.body.appendChild(f); await new Promise(r => f.onload = r);
+    const w = f.contentWindow; w.addEventListener("error", e => errs.push(e.message)); w.addEventListener("unhandledrejection", e => errs.push(String(e.reason)));
+    await sleep(800);
+    out.push(`the real game host is loaded (not a stub): ${!!w.__study && !!w.__study.gameHost && !w.__study.gameHost.stub}`);
+    out.push(`a test driver exists: ${typeof (w.StudyAuto && w.StudyAuto.run) === "function"}`);
+    const r = w.StudyAuto && w.StudyAuto.run ? await Promise.race([w.StudyAuto.run({ fast: true }), sleep(80000).then(() => ({ timeout: true }))]) : {};
+    out.push(`the game arm reaches the result code: ${r.phase === "result" && /\S{6,}/.test(r.code || "")}`);
+    out.push(`every route step was played by the real host: ${Array.isArray(r.steps) && r.steps.length > 0 && r.steps.every(s => s.host === "real")}`);
+    out.push(`the event log holds a decision for each scored step: ${(r.decisions || 0) >= (r.scored || 1)}`);
+    out.push(`no saves were written: ${!w.localStorage.getItem("lc_save_v4") || JSON.parse(w.localStorage.getItem("lc_save_v4")).slot === null}`);
+    out.push(`JS errors: ${errs.length}${errs.length ? " " + errs[0] : ""}`);
+    if (errs.length) out.push("no JS errors: false");
+  } catch (e) { out.push("THROWN " + e.message); }
+  document.getElementById("out").textContent = "RESULTS\n" + out.join("\n");
+})();
+</script></body></html>
