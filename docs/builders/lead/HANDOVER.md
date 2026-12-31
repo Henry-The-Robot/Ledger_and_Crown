@@ -53,7 +53,14 @@ site gets it when #59 merges. Kyle: we pay for ElevenLabs and do not use it → 
   MBA-ST13 (sources in repo, drift check runs in CI), MBA-ST14 (real game arm, browser test), MBA-ST15 (whole-session minutes).
   Their tests are written first in tests/pending/ (the runners skip that folder, so CI stays green); each card's lock
   points there, and the Builder copies the test unchanged to tests/ when it passes. Full-game cards stay paused.
-- Still owed by the Lead: play the live study page start to finish and time it (after MBA-ST14).
+- 12-31: ST13 and ST14 are done. ST15 found the reading arm 14.8 min vs the game arm 26.4 (limit 5).
+  Decision: worked practice items after the reading (an active control), not a longer unlock wait.
+  New card MBA-ST16 is first; its test is tests/pending/test-study-practice.js (fails today, 8 checks).
+  It bars reuse or close copies of form A/B/C items. ST15 now waits on ST16.
+  I must read every practice item before merge.
+- After ST16 and ST15, no study-slice Builder work is left. The rest is Lead or Kyle work:
+  the timed play, the Maud and Crane voice lines, the expert review, and the IP gate.
+- Still owed by the Lead: play the live study page start to finish and time it (ST14 is done, so it is due).
 
 ## Next 3 actions (10-27; see the update above)
 1. When the Builder pushes MBA-FX1, read the diff. Confirm CI is green. The Lead edited `tests/voice-opening.html`;
