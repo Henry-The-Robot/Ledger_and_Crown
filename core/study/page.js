@@ -58,7 +58,9 @@
       const secs = reader.sections();
       draw(`<main class="sp sp-read" data-phase="play" data-arm="reading"><h1>Reading</h1><p>Read this at your own pace. The button at the bottom unlocks after about 10 minutes of reading.</p>
         ${secs.map(s => `<section data-id="${esc(s.id)}"><h2>${esc(s.title || s.id)}</h2><p>${esc(s.text || "")}</p></section>`).join("")}
+        ${(opts.practice || []).length ? `<section id="sp-practice" aria-live="polite"></section>` : ""}
         <button type="button" id="sp-done" disabled>I have finished reading</button><p id="sp-left"></p></main>`);
+      drawPractice(opts.practice || []);
       const seen = new Set(), show = id => { if (!seen.has(id)) { seen.add(id); reader.show(id); } };
       if (typeof root.IntersectionObserver === "function") {
         const io = new root.IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target.dataset.id); }), { threshold: 0.3 });
@@ -76,6 +78,30 @@
       const finishReading = () => { stopTimer(); if (shell.finishReading()) { idx = 0; render(); } };
       done.addEventListener("click", finishReading);
       timer = setInterval(refresh, tickMs); refresh();
+    }
+
+    // Practice (card MBA-ST16): worked items after the reading text, one at a time. Not scored: each answer is followed by its solution.
+    // Each answer is logged as one outcome row (scene "practice-P-nn"); the pick is never told to be right or wrong before the solution shows.
+    function drawPractice(items) {
+      const box = el.querySelector("#sp-practice");
+      if (!box || !items.length) return;
+      let n = 0, shownAt = 0;
+      const clock = () => (opts.now ? opts.now() : Date.now());
+      const show = () => {
+        if (n >= items.length) { box.innerHTML = `<h2>Practice</h2><p>You have done all ${items.length} practice questions.</p>`; return; }
+        const q = items[n]; shownAt = clock();
+        box.innerHTML = `<h2>Practice</h2><p class="sp-count">Practice question ${n + 1} of ${items.length}. This is not scored.</p><h3 id="sp-pstem">${esc(q.stem)}</h3>
+          <div class="sp-opts" role="group" aria-labelledby="sp-pstem">${q.options.map((o, i) => `<button type="button" class="sp-popt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+        box.querySelectorAll(".sp-popt").forEach(b => b.addEventListener("click", () => {
+          const pick = +b.dataset.i, ok = pick === q.answer;
+          if (shell.phase() === "play") { reader.activity(); shell.outcome({ scene: "practice-" + q.id, concept: q.concept, choice: pick, ok, rt: clock() - shownAt }); }
+          box.innerHTML = `<h2>Practice</h2><p class="sp-count">Practice question ${n + 1} of ${items.length}</p><h3>${esc(q.stem)}</h3>
+            <p class="sp-pfeed">${ok ? "Correct." : "The answer is " + esc(q.options[q.answer]) + "."} You chose ${esc(q.options[pick])}.</p><p class="sp-psol">${esc(q.solution)}</p>
+            <button type="button" id="sp-pnext">${n + 1 < items.length ? "Next question" : "Finish practice"}</button>`;
+          box.querySelector("#sp-pnext").addEventListener("click", () => { reader.activity(); n++; show(); });
+        }));
+      };
+      show();
     }
 
     function drawGame() {

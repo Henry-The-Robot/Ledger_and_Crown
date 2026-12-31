@@ -119,9 +119,13 @@
     const formMin = f => bank.items.reduce((a, it) => { const x = it.forms[f]; return a + (words(x.stem + " " + x.options.join(" ")) / TEST_WPM * 60 + RATES.tapSec + RATES.decisionSec) / 60; }, 0);
     const game = play(route, Lessons.BY).totalMinutes;
     const readWords = reading.SECTIONS.reduce((a, s) => a + words(s.text), 0);
-    const readMin = Math.max(UNLOCK_MIN, readWords / wpm);
+    // Practice (card MBA-ST16): after the text the reading arm answers worked practice items, one at a time, each followed by its solution.
+    // Per item: stem and options at TEST_WPM + one tap + one decision (the bot's RATES), then the solution words at STUDY_WPM (238 wpm, Brysbaert 2019).
+    const prac = require("./practice-clep.js");
+    const practice = prac.items.reduce((a, it) => a + (words(it.stem + " " + it.options.join(" ")) / TEST_WPM * 60 + RATES.tapSec + RATES.decisionSec + words(it.solution) / wpm * 60) / 60, 0);
+    const readMin = Math.max(UNLOCK_MIN, readWords / wpm) + practice;
     const screening = formMin("A"), post = formMin("B");
-    return { screening, game, reading: readMin, post, totalGame: screening + game + post, totalReading: screening + readMin + post, readWords, studyWpm: wpm, testWpm: TEST_WPM, items: bank.items.length };
+    return { screening, game, reading: readMin, practice, post, totalGame: screening + game + post, totalReading: screening + readMin + post, readWords, studyWpm: wpm, testWpm: TEST_WPM, items: bank.items.length, practiceItems: prac.items.length };
   }
 
   const api = { play, coverage, walk, words, session, RATES, VERB_SEC, STAKED };

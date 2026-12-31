@@ -36,13 +36,14 @@
 <script src="core/study/shell.js"></script>
 <script src="core/study/items-clep.js"></script>
 <script src="core/study/reading-clep.js"></script>
+<script src="core/study/practice-clep.js"></script>
 <script src="core/study/page.js"></script>
 <script>if (/[?&]study=1(&|$)/.test(location.search)) document.write('<script src="core/study/auto.js"><\/script>'); // the test driver (MBA-ST14): StudyAuto.run({ fast })</script>
 <script>
 (function () {
   const q = location.search, root = document.getElementById("study-root");
   const go = (route, host) => {
-    window.__study = StudyPage.mount(root, { search: q, bank: StudyItemsClep, sections: StudyReadingClep.SECTIONS, route, known: host && (() => host.known), gameHost: host });
+    window.__study = StudyPage.mount(root, { search: q, bank: StudyItemsClep, sections: StudyReadingClep.SECTIONS, practice: StudyPracticeClep.items, route, known: host && (() => host.known), gameHost: host });
   };
   if (StudyPage.armOf(q) !== "game") return go(null, null);
   // Game arm: the route file and the game scripts load only for this arm, so the reading arm never carries the game.
