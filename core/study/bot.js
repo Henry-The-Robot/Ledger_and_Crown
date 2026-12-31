@@ -102,6 +102,32 @@
     return { hit, missing, ok: missing.length === 0 };
   }
 
-  const api = { play, coverage, walk, words, RATES, VERB_SEC, STAKED };
+  // The whole session in modeled minutes (card MBA-ST15): screening (form A) + the arm + post-test (form B). Node only: it reads files.
+  // Test items: reading time for stem and options at TEST_WPM, plus one tap and one decision per item (the bot's own RATES).
+  // Reading arm: the page's text is read at STUDY_WPM, and the done button unlocks at 10 minutes (core/study/reading.js UNLOCK_MS), so the arm takes the longer of the two.
+  // Rate: Brysbaert (2019), J. Memory and Language 109, 104047, "How many words do we read per minute? A review and meta-analysis of reading rate":
+  // 238 wpm for adult silent reading of non-fiction, 190 studies [Certain, doi 10.1016/j.jml.2019.104047]. The same rate is used for the test items.
+  // It was NOT chosen to make the arms match: a slower rate (opts.studyWpm) is shown as a sensitivity in docs/study/SESSION-LENGTH.md.
+  const STUDY_WPM = 238, TEST_WPM = 238, UNLOCK_MIN = 10;
+  function session(opts) {
+    if (!isNode) throw new Error("StudyBot.session runs in node only");
+    const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..", "..");
+    const wpm = (opts && opts.studyWpm) || STUDY_WPM;
+    const route = JSON.parse(fs.readFileSync(path.join(root, "study-route.json"), "utf8"));
+    const Lessons = require(path.join(root, "chapters", "ch1", "spring", "lessons.js"));
+    const bank = require("./items-clep.js"), reading = require("./reading-clep.js");
+    const formMin = f => bank.items.reduce((a, it) => { const x = it.forms[f]; return a + (words(x.stem + " " + x.options.join(" ")) / TEST_WPM * 60 + RATES.tapSec + RATES.decisionSec) / 60; }, 0);
+    const game = play(route, Lessons.BY).totalMinutes;
+    const readWords = reading.SECTIONS.reduce((a, s) => a + words(s.text), 0);
+    // Practice (card MBA-ST16): after the text the reading arm answers worked practice items, one at a time, each followed by its solution.
+    // Per item: stem and options at TEST_WPM + one tap + one decision (the bot's RATES), then the solution words at STUDY_WPM (238 wpm, Brysbaert 2019).
+    const prac = require("./practice-clep.js");
+    const practice = prac.items.reduce((a, it) => a + (words(it.stem + " " + it.options.join(" ")) / TEST_WPM * 60 + RATES.tapSec + RATES.decisionSec + words(it.solution) / wpm * 60) / 60, 0);
+    const readMin = Math.max(UNLOCK_MIN, readWords / wpm) + practice;
+    const screening = formMin("A"), post = formMin("B");
+    return { screening, game, reading: readMin, practice, post, totalGame: screening + game + post, totalReading: screening + readMin + post, readWords, studyWpm: wpm, testWpm: TEST_WPM, items: bank.items.length, practiceItems: prac.items.length };
+  }
+
+  const api = { play, coverage, walk, words, session, RATES, VERB_SEC, STAKED };
   if (isNode) module.exports = api; else root.StudyBot = api;
 })(typeof window !== "undefined" ? window : globalThis);
